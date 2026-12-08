@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>加法機械人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="加法機械人">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"MyNumberFont";src:url("maths_thin_v2.ttf") format("truetype");font-display:swap}
+:root{--ink:#1b2333;--muted:#5d6779;--num:"MyNumberFont","Noto Sans HK",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(circle at 20% 10%,#e7f0ff 0,transparent 40%),radial-gradient(circle at 85% 30%,#fff3d6 0,transparent 35%),#f4f6fb;
+ -webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(#dfe5f2 1px,transparent 1px),linear-gradient(90deg,#dfe5f2 1px,transparent 1px);background-size:36px 36px}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;justify-content:space-between;align-items:center}
+.home{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:14px;border:1.5px solid rgba(27,35,51,.14);background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
+header{text-align:center;margin:10px 0 22px}
+header h1{margin:0;font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:.04em}
+header h1 .p{display:inline-grid;place-items:center;width:1.1em;height:1.1em;margin:0 .1em;border-radius:.25em;background:#3b5bdb;color:#fff;font-family:var(--num);font-weight:400;vertical-align:-.08em}
+header p{margin:8px auto 0;max-width:36em;color:var(--muted);font-size:clamp(16px,2.2vw,20px);line-height:1.6}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.bot{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;padding:14px 14px 18px;border-radius:28px;background:#fff;
+ border:3px solid color-mix(in srgb,var(--c) 30%,#fff);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 22%,#e9ecef);transition:transform .2s}
+.bot:hover,.bot:focus-visible{transform:translateY(-4px)}
+.bot:active{transform:translateY(2px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 22%,#e9ecef)}
+.bot .no{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--num);font-size:26px;line-height:1}
+.bot .stage-tag{position:absolute;top:16px;right:14px;font-size:13px;font-weight:900;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);padding:3px 10px;border-radius:999px}
+.bot svg{width:min(170px,70%);height:auto;margin-top:6px}
+.bot svg .arm{transform-origin:center;transition:transform .3s}
+.bot:hover svg .wave{animation:wave .8s ease-in-out 2}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.bot h2{margin:8px 0 4px;font-size:clamp(20px,2.4vw,24px);font-weight:900;text-align:center}
+.bot p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;text-align:center}
+.legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><a class="home" href="https://tsarahtsy.github.io/math/index.html">← 數學遊戲主頁</a></div>
+ <header>
+  <h1>加法機械人<span class="p">+</span></h1>
+  <p>七個機械人，每個都裝著一個加法遊戲。由第 1 個開始，一個一個挑戰吧！</p>
+ </header>
+ <main class="path" id="path"></main>
+ <footer>恩慈數字學習生態圈・加法</footer>
+</div>
+<script>
+'use strict';
+const GAMES = [
+ { href:"add-symbols/",   c:"#5f3dc4", tag:"認識符號", title:"找出加號和等號", desc:"認識「+」加號和「=」等號，在圖卡和算式裏找出它們。", screen:["+","="], v:0 },
+ { href:"add-combine-5/", c:"#e8590c", tag:"5 以內",   title:"合起來有多少？", desc:"把兩組東西放進籃子合起來，數一數一共有多少。", screen:["●●","●"], v:1 },
+ { href:"add-make-3/",    c:"#c2255c", tag:"數的組合", title:"3 的組合", desc:"把 3 粒分成兩份：1 和 2 合成 3。", screen:["3"], v:2 },
+ { href:"add-make-5/",    c:"#0c8599", tag:"數的組合", title:"5 的組合", desc:"找出 5 的所有組合，再猜一猜蓋著多少粒。", screen:["5"], v:3 },
+ { href:"add-make-10/",   c:"#364fc7", tag:"數的組合", title:"10 的組合", desc:"用十格框找出 10 的所有組合。", screen:["10"], v:4 },
+ { href:"add-build/",     c:"#1971c2", tag:"加法算式", title:"砌出加法算式", desc:"看圖，用數字卡和符號卡砌出算式，例如 2 + 3 = 5。", screen:["□+□"], v:5 },
+ { href:"add-within-5/",  c:"#2b8a3e", tag:"5 以內",   title:"5 以內的加法", desc:"用圓點、五格框或自己放圓點幫忙，計算加法。", screen:["2+3"], v:6 }
+];
+/* 原創機械人：每個的頭形、天線和眼睛都不同 */
+function robot(c, v, screen){
+ const dark = `color-mix(in srgb,${c} 70%,#000)`, light = `color-mix(in srgb,${c} 18%,#fff)`;
+ const heads = [
+   '<rect x="38" y="30" width="84" height="62" rx="18"/>',
+   '<circle cx="80" cy="60" r="36"/>',
+   '<rect x="30" y="34" width="100" height="56" rx="28"/>',
+   '<path d="M40 92 V56 a40 34 0 0 1 80 0 V92 Z"/>',
+   '<rect x="42" y="28" width="76" height="66" rx="10"/>',
+   '<rect x="34" y="32" width="92" height="60" rx="22"/>',
+   '<ellipse cx="80" cy="62" rx="44" ry="32"/>'
+ ];
+ const antennas = [
+   `<line x1="80" y1="30" x2="80" y2="12" stroke="${dark}" stroke-width="5"/><circle cx="80" cy="10" r="7" fill="#ffd43b" stroke="${dark}" stroke-width="3"/>`,
+   `<line x1="66" y1="28" x2="58" y2="10" stroke="${dark}" stroke-width="4"/><line x1="94" y1="28" x2="102" y2="10" stroke="${dark}" stroke-width="4"/><circle cx="58" cy="9" r="6" fill="#ff8787"/><circle cx="102" cy="9" r="6" fill="#74c0fc"/>`,
+   `<path d="M80 34 V16 l10 -6" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="9" r="6" fill="#69db7c"/>`,
+   `<rect x="72" y="12" width="16" height="12" rx="4" fill="#ffd43b" stroke="${dark}" stroke-width="3"/>`,
+   `<line x1="80" y1="28" x2="80" y2="10" stroke="${dark}" stroke-width="5"/><path d="M71 10 h18" stroke="#ff922b" stroke-width="6" stroke-linecap="round"/>`,
+   `<circle cx="80" cy="22" r="9" fill="#e599f7" stroke="${dark}" stroke-width="3"/>`,
+   `<line x1="80" y1="30" x2="80" y2="14" stroke="${dark}" stroke-width="4"/><path d="M80 4 l4 8 h-8z" fill="#ffd43b" stroke="${dark}" stroke-width="2"/>`
+ ];
+ const eyes = [
+   '<circle cx="64" cy="60" r="9" fill="#fff"/><circle cx="96" cy="60" r="9" fill="#fff"/><circle cx="66" cy="61" r="4.5" fill="#1b2333"/><circle cx="98" cy="61" r="4.5" fill="#1b2333"/>',
+   '<rect x="52" y="52" width="56" height="18" rx="9" fill="#1b2333"/><circle cx="66" cy="61" r="5" fill="#8ce99a"/><circle cx="94" cy="61" r="5" fill="#8ce99a"/>',
+   '<path d="M56 62 q8 -10 16 0" stroke="#1b2333" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 62 q8 -10 16 0" stroke="#1b2333" stroke-width="5" fill="none" stroke-linecap="round"/>'
+ ];
+ const t = screen.join(' ');
+ const fs = t.length > 3 ? 20 : t.length > 2 ? 24 : 30;
+ return `<svg viewBox="0 0 160 200" aria-hidden="true">
+  <ellipse cx="80" cy="192" rx="46" ry="6" fill="rgba(0,0,0,.08)"/>
+  ${antennas[v % antennas.length]}
+  <rect x="${v % 2 ? 22 : 26}" y="52" width="10" height="20" rx="4" fill="${dark}"/><rect x="${v % 2 ? 128 : 124}" y="52" width="10" height="20" rx="4" fill="${dark}"/>
+  <g fill="${c}" stroke="${dark}" stroke-width="4">${heads[v % heads.length]}</g>
+  ${eyes[v % eyes.length]}
+  <path d="M70 80 q10 7 20 0" stroke="#1b2333" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="54" cy="76" r="5" fill="#ffa8a8" opacity=".7"/><circle cx="106" cy="76" r="5" fill="#ffa8a8" opacity=".7"/>
+  <rect x="72" y="92" width="16" height="10" fill="${dark}"/>
+  <g class="arm"><rect x="18" y="110" width="22" height="46" rx="11" fill="${c}" stroke="${dark}" stroke-width="4" transform="rotate(${v % 3 === 0 ? 12 : 4} 29 112)"/></g>
+  <g class="arm wave" style="transform-origin:131px 112px"><rect x="120" y="110" width="22" height="46" rx="11" fill="${c}" stroke="${dark}" stroke-width="4" transform="rotate(-12 131 112)"/></g>
+  <rect x="36" y="100" width="88" height="70" rx="${v % 2 ? 26 : 16}" fill="${c}" stroke="${dark}" stroke-width="4"/>
+  <rect x="48" y="110" width="64" height="46" rx="10" fill="#1b2333"/>
+  <rect x="52" y="114" width="56" height="38" rx="7" fill="${light}"/>
+  <text x="80" y="134" text-anchor="middle" dominant-baseline="central" font-family="MyNumberFont,Noto Sans HK,sans-serif" font-size="${fs}" fill="${dark}">${t}</text>
+  <circle cx="56" cy="163" r="3" fill="#ffd43b"/><circle cx="66" cy="163" r="3" fill="#69db7c"/>
+  <rect x="50" y="168" width="22" height="20" rx="6" fill="${dark}"/><rect x="88" y="168" width="22" height="20" rx="6" fill="${dark}"/>
+ </svg>`;
+}
+const $path = document.getElementById('path');
+$path.innerHTML = GAMES.map((g, i) => `<a class="bot" href="${g.href}" style="--c:${g.c}">
+  <span class="no">${i + 1}</span><span class="stage-tag">${g.tag}</span>
+  ${robot(g.c, g.v, g.screen)}
+  <h2>${g.title}</h2><p>${g.desc}</p></a>`).join('');
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
