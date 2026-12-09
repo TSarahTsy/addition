@@ -473,7 +473,7 @@ S.arrived = 0; S.sent = 0; S.asking = false; S.done = false;
 $('lBalls').innerHTML = balls(S.r, 'r'); $('rBalls').innerHTML = balls(y, 'y');
 $('lNum').textContent = S.r; $('rNum').textContent = y;
 bigEmpty(false);
-$('eq').innerHTML = ''; $('pad').hidden = true;
+$('eq').innerHTML = ''; $('pad').hidden = true; $('ctrl').hidden = false;
 [...$('lBalls').children, ...$('rBalls').children].forEach(bl => { bl.classList.add('drag'); bl.onpointerdown = e => startDrag(e, bl); });
 lockCtrl();
 requestAnimationFrame(drawLines);
@@ -549,20 +549,33 @@ Sfx.unlock(); if (S.busy || S.mode !== 'explore') return;
 const rest = [...$('lBalls').children, ...$('rBalls').children].filter(bl => !bl.classList.contains('ghost'));
 rest.forEach((bl, i) => setTimeout(() => { if (!bl.classList.contains('ghost')) sendUp(makeFlyer(bl), bl); }, i * 130));
 };
-/* 全部波波上了大格：直接顯示總數，並出現、讀出算式 */
-async function askTotal(){
-S.asking = true;
-S.busy = true; lockCtrl(); const tok = Game.token;
-await wait(300); if (tok !== Game.token) return;
+/* 全部波波上了大格：不顯示總數，學生自己揀 */
+function askTotal(){
+S.asking = true; lockCtrl();
+$('ctrl').hidden = true;
+$('task').innerHTML = '大格裏一共有多少粒？';
+say(['大格入面一共有幾多粒？']);
+makePad($('pad'), 1, N, pickTotal); $('pad').hidden = false;
+}
+async function pickTotal(n, btn){
+if (S.busy || !S.asking || S.done) return;
+if (n !== N){
+  shakeEl(btn); Sfx.play('wrong'); btn.disabled = true;
+  $('task').innerHTML = '再數一數大格裏的波波。'; say(['再數吓大格入面嘅波波']);
+  return;
+}
+/* 揀對：即時出現算式並讀出 */
+S.busy = true; btn.classList.add('good'); const tok = Game.token;
 const r = S.r, y = N - r;
 $('bigNum').textContent = N; $('bigBox').classList.add('ok');
-await wait(500); if (tok !== Game.token) return;
 $('eq').innerHTML = eqHTML(r, y, N, -1);
+$('pad').hidden = true; $('ctrl').hidden = false;
 const dup = S.found.has(r);
 if (!dup){ S.found.add(r); drawList(); Sfx.play('coin'); } else drawList(r);
 $('task').innerHTML = `<b style="color:#e03131">${r}</b> 和 <b style="color:#f08c00">${y}</b> 合成 <b>${N}</b>${dup ? '。這個組合已經找到了，試試另一個分法。' : '。'}`;
-await Voice.say([r, '加', y, '等於', N]); if (tok !== Game.token) return;
-if (dup) await Voice.say(['呢個組合搵咗喇，試吓第二個分法']);
+/* 讀音若未能完成（例如裝置語音沒有回應），最多等 4 秒，避免卡住 */
+await Promise.race([Voice.say([r, '加', y, '等於', N]), wait(4000)]); if (tok !== Game.token) return;
+if (dup) await Promise.race([Voice.say(['呢個組合搵咗喇，試吓第二個分法']), wait(4000)]);
 if (tok !== Game.token) return;
 if (S.found.size === N - 1){
   $('task').innerHTML = `${N} 的組合全部找到了！看看右邊：紅色一個一個多起來，黃色一個一個少下去。`;
@@ -570,7 +583,7 @@ if (S.found.size === N - 1){
   await Game.win(['全部搵到喇'], 2200); return;
 }
 /* 準備下一個分法：可以改變紅、黃的數量 */
-S.busy = false; S.sent = 0; S.done = true; lockCtrl();
+S.busy = false; S.sent = 0; S.done = true; S.asking = false; lockCtrl();
 $('task').innerHTML += '<br><small style="font-size:.75em;color:var(--muted)">改變紅色或黃色的數量，再試另一個分法。</small>';
 }
 /* ---------- 其他回合：猜一猜另一部分 ---------- */
@@ -643,4 +656,3 @@ Game.onLoad && Game.onLoad();
 </script>
 </body>
 </html>
-有
