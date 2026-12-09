@@ -18,22 +18,22 @@
 /* ===== 共用樣式（三個生活應用遊戲相同） ===== */
 @font-face{font-family:"MyNumberFont";src:url("../maths_thin_v2.ttf") format("truetype");font-display:swap}
 :root{
- --num-font:"MyNumberFont","Chakra Petch","Noto Sans HK",system-ui,sans-serif;
- --ink:#1b2333;--muted:#5d6779;--line:rgba(27,35,51,.14);--panel:#fff;
- --mint:#12A574;--red:#D14A4A;--amber:#D48A00;
- box-sizing:border-box;
+--num-font:"MyNumberFont","Chakra Petch","Noto Sans HK",system-ui,sans-serif;
+--ink:#1b2333;--muted:#5d6779;--line:rgba(27,35,51,.14);--panel:#fff;
+--mint:#12A574;--red:#D14A4A;--amber:#D48A00;
+box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
- -webkit-tap-highlight-color:transparent;overflow:hidden}
+-webkit-tap-highlight-color:transparent;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .app{height:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
- padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))}
+padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))}
 .topbar{display:flex;align-items:center;gap:10px}
 .back-link{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 14px;border-radius:12px;flex-shrink:0;
- border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
+border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
 .gear{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;flex-shrink:0}
 .track{flex:1;display:flex;gap:5px;justify-content:center;min-width:0}
 .dot{width:20px;height:20px;display:grid;place-items:center;line-height:1}
@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .dot.done::before{background:var(--accent)}
 .dot.star::before{content:"★";width:auto;height:auto;background:none;color:var(--amber);font-size:19px}
 .screen{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;
- padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
+padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px))}
 .screen[hidden]{display:none}
 .screen .back-link{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px}
 .screen h1{margin:0;font-size:clamp(30px,8vw,46px);font-weight:900;letter-spacing:.03em}
@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .big-btn{min-width:200px;padding:16px 28px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-size:22px;font-weight:900}
 .score{font-family:var(--num-font);font-size:64px;color:var(--amber)}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1.5px solid var(--line);border-radius:22px 22px 0 0;
- padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s;max-width:600px;margin:0 auto}
+padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .25s;max-width:600px;margin:0 auto}
 .sheet.open{transform:none}
 .sheet h2{margin:0 0 10px;font-size:18px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -68,16 +68,10 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 :root{--bg:#fff0f6;--accent:#c2255c}
 .main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
-.msg{text-align:center;font-size:clamp(17px,3.8vw,21px);font-weight:700;min-height:1.5em;margin:0;color:var(--muted)}
-.msg b{font-family:var(--num-font);font-weight:400;font-size:1.35em;color:var(--accent)}
-.say{width:50px;height:50px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);display:grid;place-items:center;flex-shrink:0}
-.say.speaking{background:var(--accent);color:#fff}
 .task{text-align:center;font-size:clamp(20px,3.3vmin,34px);font-weight:900;margin:0;line-height:1.45}
 .task b{font-family:var(--num-font);font-weight:400;font-size:1.35em;color:var(--accent)}
-.task .ra{color:#e03131}.task .yb{color:#e67700}
 .tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .tool{display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:2.5px solid var(--accent);background:#fff;color:var(--accent);font-size:clamp(16px,2.2vmin,22px);font-weight:900}
-.tool[hidden]{display:none}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,18px)}
 .pad{display:flex;flex-wrap:wrap;gap:clamp(6px,1.2vw,12px);justify-content:center}
 .pad[hidden]{display:none}
@@ -85,83 +79,96 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .pad button.good{background:#d3f9d8;border-color:var(--mint)}
 .pad button.bad{animation:shake .35s}
 .pad button:disabled{opacity:.3}
-.cnt{display:inline-block;width:var(--d,40px);height:var(--d,40px);border-radius:50%;flex:none}
+.cnt{display:inline-block;width:var(--b);height:var(--b);border-radius:50%;flex:none}
 .cnt.r{background:#ff6b6b;box-shadow:inset 0 0 0 3px #c92a2a}
 .cnt.y{background:#ffd43b;box-shadow:inset 0 0 0 3px #e67700}
-.cnt.pop{animation:pop .25s ease-out}
-.sent{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,14px);font-family:var(--num-font);font-size:clamp(46px,8vmin,84px);line-height:1}
-.sent .sym{color:var(--accent)}
-.sent .box{min-width:1.1em;height:1.15em;border:4px dashed #adb5bd;border-radius:14px;display:grid;place-items:center;padding:0 .1em;background:#fff}
-.sent .box.filled{border-style:solid;border-color:var(--mint);background:#ebfbee}
-.hl{animation:hlp .6s ease-in-out}
-@keyframes hlp{50%{transform:scale(1.25);color:#e8590c}}
-
-.frame{display:grid;grid-template-columns:repeat(var(--fc),var(--cell));gap:6px;padding:8px;border-radius:16px;background:#495057;border:4px solid #343a40}
-.fcell{width:var(--cell);height:var(--cell);border-radius:10px;background:#fff;display:grid;place-items:center;border:none;padding:0}
-.fcell .cnt{--d:calc(var(--cell) * .74)}
-.fcell.cov{background:repeating-linear-gradient(45deg,#dee2e6 0 8px,#f1f3f5 8px 16px);color:#868e96;font-weight:900;font-size:calc(var(--cell) * .42)}
-.ctrl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.ctrl button{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:3px solid #dee2e6;background:#fff;font-size:clamp(16px,2.4vmin,22px);font-weight:900}
-.ctrl button .cnt{--d:22px}
-.ctrl .rec{background:var(--accent);border-color:var(--accent);color:#fff}
+.cnt.e{background:transparent;border:2.5px dashed #ced4da}
+.cnt.pop{animation:pop .3s ease-out}
+.cnt.ghost{opacity:.22}
+.layout{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px)}
+.left{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px)}
+/* 分合圖：上面大格是總數，下面兩格是兩部分 */
+.bond{position:relative;display:grid;grid-template-columns:auto auto;column-gap:clamp(40px,9vw,120px);row-gap:clamp(30px,6vh,56px);justify-items:center;align-items:start}
+.bond svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.bx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px 6px;min-width:calc(var(--b) * 3.2);border-radius:14px;background:linear-gradient(#fff,#f8f6ff);border:3px solid #868e96;box-shadow:0 3px 0 #ced4da}
+.bx.big{grid-column:1 / 3}
+.bx .balls{display:grid;grid-template-columns:repeat(var(--bc),var(--b));gap:5px;justify-content:center;min-height:var(--b)}
+.cnt.drag{cursor:grab;touch-action:none}
+.bx .bn{font-family:var(--num-font);font-size:var(--nf);line-height:1;min-height:1em;display:grid;place-items:center}
+.bx.l .bn{color:#e03131}.bx.r .bn{color:#f08c00}.bx.big .bn{color:#212529}
+.bx .q{font-family:"Noto Sans HK",sans-serif;font-weight:900;color:#adb5bd}
+.bx.ok{border-color:var(--mint)}
+.eq{display:flex;align-items:center;gap:clamp(8px,1.4vw,16px);font-family:var(--num-font);font-size:clamp(46px,8vmin,80px);line-height:1}
+.eq .r{color:#e03131}.eq .y{color:#f08c00}.eq .op{color:#495057}
+.eq .box{min-width:1.05em;height:1.1em;border:4px dashed #adb5bd;border-radius:12px;display:grid;place-items:center;background:#fff}
+.eq .box.filled{border-style:solid;border-color:var(--mint);background:#ebfbee}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ctrl[hidden]{display:none}
+.ctrl button{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:3px solid #dee2e6;background:#fff;font-size:clamp(16px,2.3vmin,22px);font-weight:900}
+.ctrl button .cnt{--b:22px}
+.ctrl .go{background:var(--accent);border-color:var(--accent);color:#fff}
 .ctrl button:disabled{opacity:.35}
-.live{font-size:clamp(22px,3.6vmin,36px);font-weight:900;text-align:center}
-.live b{font-family:var(--num-font);font-weight:400;font-size:1.4em}
-.live .r{color:#e03131}.live .y{color:#e67700}
-.list{display:grid;grid-template-columns:repeat(var(--lc,2),auto);gap:6px 18px;justify-content:center}
-.list div{display:flex;align-items:center;gap:8px;padding:4px 12px;border-radius:12px;background:#fff;border:2px solid #dee2e6;font-size:clamp(16px,2.3vmin,22px);font-weight:900;animation:pop .3s ease-out}
+.list{display:flex;flex-direction:column;gap:6px;align-self:center}
+.list[hidden]{display:none}
+.list .lt{text-align:center;font-weight:900;color:var(--muted);font-size:clamp(15px,2vmin,19px)}
+.list div.it{display:flex;align-items:center;justify-content:center;gap:.35em;padding:4px 16px;border-radius:12px;background:#fff;border:2px solid #dee2e6;font-family:var(--num-font);font-size:clamp(24px,3.6vmin,36px);line-height:1.15;animation:pop .3s ease-out}
 .list div.empty{border-style:dashed;color:#ced4da;animation:none}
-.list b{font-family:var(--num-font);font-weight:400;font-size:1.45em;line-height:1}
-.list .r{color:#e03131}.list .y{color:#e67700}
-.list div.dup{animation:shake .35s;border-color:var(--accent)}
-.tray{display:flex;align-items:center;gap:14px}
-.tray .vis{display:flex;flex-wrap:wrap;gap:6px;max-width:calc(var(--cell) * 5.4)}
-.tray .vis .cnt{--d:calc(var(--cell) * .74)}
-.cloth{width:calc(var(--cell) * 2.6);height:calc(var(--cell) * 1.8);border-radius:22px;background:repeating-linear-gradient(45deg,#748ffc 0 12px,#5c7cfa 12px 24px);display:grid;place-items:center;color:#fff;font-size:calc(var(--cell) * .9);font-weight:900;box-shadow:0 6px 0 #364fc7}
-.qline{font-size:clamp(22px,3.8vmin,38px);font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.qline b{font-family:var(--num-font);font-weight:400;font-size:1.5em;line-height:1}
-.qline .box{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border:4px dashed #adb5bd;border-radius:12px;font-family:var(--num-font);font-weight:400;font-size:1.3em;background:#fff}
-.qline .box.filled{border-style:solid;border-color:var(--mint);background:#ebfbee}
+.list .r{color:#e03131}.list .y{color:#f08c00}
+.list div.dup{animation:shake .4s;border-color:var(--accent)}
+.flyer{position:fixed;margin:0;z-index:50;pointer-events:none}
+@media (max-width:760px),(max-aspect-ratio:1/1){.layout{flex-direction:column}.list{display:grid;grid-template-columns:repeat(3,auto)}.list .lt{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <div class="app">
- <div class="topbar">
-  <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
-  <div class="track" id="track" aria-label="進度"></div>
-  <button class="gear" id="gearBtn" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
- </div>
- <div class="main" id="main">
-  <p class="task" id="task"></p>
-  <div class="tools"><button class="tool" id="listen">🔊 再聽一次</button></div>
-  <section class="stage" id="stage"></section>
-  <div class="pad" id="pad" hidden></div>
- </div>
+<div class="topbar">
+ <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+ <div class="track" id="track" aria-label="進度"></div>
+ <button class="gear" id="gearBtn" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div>
+<div class="main" id="main">
+ <p class="task" id="task"></p>
+ <div class="tools"><button class="tool" id="listen">🔊 再聽一次</button></div>
+ <section class="layout">
+  <div class="left">
+   <div class="bond" id="bond">
+    <svg id="lines"></svg>
+    <div class="bx big" id="bigBox"><div class="balls" id="bigBalls"></div><div class="bn" id="bigNum"></div></div>
+    <div class="bx l" id="lBox"><div class="balls" id="lBalls"></div><div class="bn" id="lNum"></div></div>
+    <div class="bx r" id="rBox"><div class="balls" id="rBalls"></div><div class="bn" id="rNum"></div></div>
+   </div>
+   <div class="eq" id="eq"></div>
+   <div class="ctrl" id="ctrl"><button id="moreR"><span class="cnt r"></span>紅色多一粒</button><button id="moreY"><span class="cnt y"></span>黃色多一粒</button><button class="go" id="goBtn">合起來 ▲</button></div>
+  </div>
+  <div class="list" id="list" hidden></div>
+ </section>
+ <div class="pad" id="pad" hidden></div>
+</div>
 </div>
 
 <div class="screen" id="startScreen">
- <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
- <div class="emoji">🔴🟡</div>
- <h1>3 的組合</h1>
- <p>把 3 粒圓點分成紅色和黃色兩份，找出 3 的所有組合；再猜一猜蓋著的有多少粒。</p>
- <p class="note" id="voiceNote" hidden></p>
- <button class="big-btn" id="startBtn">開始</button>
+<a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+<div class="emoji">🔴🟡</div>
+<h1>3 的組合</h1>
+<p>把 3 粒圓點分成紅色和黃色兩份，看著它們合起來，找出 3 的所有組合；再猜一猜另一部分有多少粒。</p>
+<p class="note" id="voiceNote" hidden></p>
+<button class="big-btn" id="startBtn">開始</button>
 </div>
 <div class="screen" id="endScreen" hidden>
- <a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
- <div class="emoji" id="endEmoji">🔴🟡</div>
- <h1>3 的組合，你都會了！</h1>
- <div class="score" id="score"></div>
- <p id="endMsg"></p>
- <button class="big-btn" id="againBtn">再玩一次</button>
+<a class="back-link" href="../index.html" aria-label="返回目錄">←<span class="bl-text"> 目錄</span></a>
+<div class="emoji" id="endEmoji">🔴🟡</div>
+<h1>3 的組合，你都會了！</h1>
+<div class="score" id="score"></div>
+<p id="endMsg"></p>
+<button class="big-btn" id="againBtn">再玩一次</button>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="設定">
- <h2>設定</h2>
- <div class="row"><span>猜一猜時</span><div class="seg" data-key="cover"><button data-val="peek">看得見格子</button><button data-val="hide">全部蓋住</button></div></div>
- <div class="row"><span>第一回合：找出所有組合</span><div class="seg" data-key="explore"><button data-val="on">要</button><button data-val="off">不要</button></div></div>
- <div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
- <button class="big-btn" id="applyBtn">套用並重新開始</button>
+<h2>設定</h2>
+<div class="row"><span>猜一猜時</span><div class="seg" data-key="cover"><button data-val="peek">看得見空位</button><button data-val="hide">只見問號</button></div></div>
+<div class="row"><span>第一回合：找出所有組合</span><div class="seg" data-key="explore"><button data-val="on">要</button><button data-val="off">不要</button></div></div>
+<div class="row"><span>聲效</span><div class="seg" data-key="sfx"><button data-val="on">開</button><button data-val="off">關</button></div></div>
+<button class="big-btn" id="applyBtn">套用並重新開始</button>
 </div>
 
 <script>
@@ -173,374 +180,464 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.fl
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const CN = ['零','一','二','三','四','五','六','七','八','九','十'];
 function toCN(n){
- if (n <= 10) return CN[n];
- const t = Math.floor(n / 10), u = n % 10;
- return (t === 1 ? '' : CN[t]) + '十' + (u ? CN[u] : '');
+if (n <= 10) return CN[n];
+const t = Math.floor(n / 10), u = n % 10;
+return (t === 1 ? '' : CN[t]) + '十' + (u ? CN[u] : '');
 }
 
 /* ---------- 設定（自動儲存於本機） ---------- */
 function useSettings(key, defaults){
- const s = Object.assign({}, defaults);
- try { Object.assign(s, JSON.parse(localStorage.getItem(key) || '{}')); } catch(e){}
- for (const k in defaults){
-   const seg = document.querySelector(`.seg[data-key="${k}"]`);
-   if (seg && ![...seg.querySelectorAll('button')].some(b => b.dataset.val === String(s[k]))) s[k] = defaults[k];
- }
- const sync = () => document.querySelectorAll('.seg').forEach(seg =>
-   seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === String(s[seg.dataset.key])))));
- document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
-   const b = e.target.closest('button'); if (!b) return; s[seg.dataset.key] = b.dataset.val; sync();
- }));
- s.save = () => { try { const o = {}; for (const k in defaults) o[k] = s[k]; localStorage.setItem(key, JSON.stringify(o)); } catch(e){} };
- s.sync = sync; sync();
- return s;
+const s = Object.assign({}, defaults);
+try { Object.assign(s, JSON.parse(localStorage.getItem(key) || '{}')); } catch(e){}
+for (const k in defaults){
+  const seg = document.querySelector(`.seg[data-key="${k}"]`);
+  if (seg && ![...seg.querySelectorAll('button')].some(b => b.dataset.val === String(s[k]))) s[k] = defaults[k];
+}
+const sync = () => document.querySelectorAll('.seg').forEach(seg =>
+  seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.val === String(s[seg.dataset.key])))));
+document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; s[seg.dataset.key] = b.dataset.val; sync();
+}));
+s.save = () => { try { const o = {}; for (const k in defaults) o[k] = s[k]; localStorage.setItem(key, JSON.stringify(o)); } catch(e){} };
+s.sync = sync; sync();
+return s;
 }
 
 /* ---------- 讀音 ----------
-  數字：組合上一層 audio 資料夾的 1.mp3 至 10.mp3
-        （1–10 直接讀；11–19 = 十 + 個位；20、30… = 幾 + 十；21–99 = 幾 + 十 + 個位）
-  其他字詞（例如「樓」「蚊」）：用裝置的廣東話語音（iPad：Sinji；Windows：Danny）；
-        如裝置沒有廣東話語音，字詞會略過，只讀數字。
-  做法與「認識數字」相同：mp3 先下載到記憶體，再用 <audio> 播放，iPad 上較穩定。 */
+ 數字：組合上一層 audio 資料夾的 1.mp3 至 10.mp3
+       （1–10 直接讀；11–19 = 十 + 個位；20、30… = 幾 + 十；21–99 = 幾 + 十 + 個位）
+ 其他字詞（例如「樓」「蚊」）：用裝置的廣東話語音（iPad：Sinji；Windows：Danny）；
+       如裝置沒有廣東話語音，字詞會略過，只讀數字。
+ 做法與「認識數字」相同：mp3 先下載到記憶體，再用 <audio> 播放，iPad 上較穩定。 */
 const AUDIO_DIR = '../audio/';
 const Voice = (() => {
- const players = {}; let cur = null, failed = false, token = 0, ttsVoice = null;
- const ready = Promise.all([1,2,3,4,5,6,7,8,9,10].map(async n => {
-   const r = await fetch(AUDIO_DIR + n + '.mp3');
-   if (!r.ok) throw new Error('找不到 ' + n + '.mp3');
-   const a = new Audio(URL.createObjectURL(await r.blob())); a.preload = 'auto'; a.load(); players[n] = a;
- })).catch(e => {
-   failed = true;
-   const note = $('voiceNote');
-   if (note){ note.textContent = '未能載入聲音（' + e.message + '）。請確認上一層 audio 資料夾內有1.mp3至10.mp3。'; note.hidden = false; }
- });
- const within = (p, ms) => Promise.race([p, wait(ms)]);
- const clipsFor = n => {
-   if (n <= 10) return [n];
-   const t = Math.floor(n / 10), u = n % 10;
-   return [...(t === 1 ? [] : [t]), 10, ...(u ? [u] : [])];
- };
- function pickVoice(){
-   if (!('speechSynthesis' in window)) return;
-   const vs = speechSynthesis.getVoices();
-   ttsVoice = vs.find(v => /^(zh[-_]HK|yue)/i.test(v.lang)) || vs.find(v => /Sinji|Danny|Cantonese|粵/i.test(v.name)) || null;
- }
- if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
- let unlocked = false;
- function unlock(){ /* 必須在按鍵當下呼叫，iPad 才會允許發聲 */
-   Object.values(players).filter(a => !a._ok && !a._busy).forEach(a => {
-     a._busy = true; a.muted = true; let p;
-     try { p = a.play(); } catch(e){ a._busy = false; a.muted = false; return; }
-     const reset = () => { a._busy = false; a._ok = true; if (cur === a){ a.muted = false; return; } a.pause(); a.currentTime = 0; a.muted = false; };
-     p && p.then ? p.then(reset).catch(() => { a._busy = false; a.muted = false; }) : reset();
-   });
-   if (!unlocked && 'speechSynthesis' in window){
-     unlocked = true;
-     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
-   }
- }
- function playClip(n){ return new Promise(resolve => {
-   const a = players[n]; if (!a) return resolve();
-   let done = false;
-   const fin = () => { if (done) return; done = true; clearTimeout(g); a.removeEventListener('ended', fin); a.removeEventListener('error', fin); if (cur === a) cur = null; resolve(); };
-   a.addEventListener('ended', fin); a.addEventListener('error', fin);
-   const g = setTimeout(fin, ((isFinite(a.duration) && a.duration > 0 ? a.duration : 2) + 1.5) * 1000);
-   cur = a;
-   try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(fin); } catch(e){ fin(); }
- }); }
- function sayText(t){ return new Promise(resolve => {
-   if (!ttsVoice) return resolve();
-   const u = new SpeechSynthesisUtterance(t); u.voice = ttsVoice; u.lang = ttsVoice.lang; u.rate = .95;
-   let done = false;
-   const fin = () => { if (done) return; done = true; clearTimeout(g); resolve(); };
-   u.onend = fin; u.onerror = fin;
-   const g = setTimeout(fin, 900 + t.length * 450);
-   speechSynthesis.speak(u);
- }); }
- /* say([ '去', 23, '樓' ])：數字用錄音，文字用裝置語音；讀完才 resolve。被 stop() 中斷時回傳 false */
- async function say(parts, gap = 110){
-   stop(); const run = token;
-   unlock();
-   await within(ready, 5000); if (run !== token) return false;
-   for (const p of [].concat(parts)){
-     if (typeof p === 'number'){
-       if (failed) continue;
-       const cl = clipsFor(p);
-       for (let i = 0; i < cl.length; i++){
-         await playClip(cl[i]); if (run !== token) return false;
-         if (i < cl.length - 1){ await wait(gap); if (run !== token) return false; }
-       }
-     } else {
-       await sayText(p); if (run !== token) return false;
-     }
-     await wait(80); if (run !== token) return false;
-   }
-   return true;
- }
- function stop(){
-   token++;
-   if (cur){ try { cur.pause(); } catch(e){} cur = null; }
-   if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch(e){}
- }
- document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
- window.addEventListener('pagehide', stop);
- return { say, stop, unlock, ready };
+const players = {}; let cur = null, failed = false, token = 0, ttsVoice = null;
+const ready = Promise.all([1,2,3,4,5,6,7,8,9,10].map(async n => {
+  const r = await fetch(AUDIO_DIR + n + '.mp3');
+  if (!r.ok) throw new Error('找不到 ' + n + '.mp3');
+  const a = new Audio(URL.createObjectURL(await r.blob())); a.preload = 'auto'; a.load(); players[n] = a;
+})).catch(e => {
+  failed = true;
+  const note = $('voiceNote');
+  if (note){ note.textContent = '未能載入聲音（' + e.message + '）。請確認上一層 audio 資料夾內有1.mp3至10.mp3。'; note.hidden = false; }
+});
+const within = (p, ms) => Promise.race([p, wait(ms)]);
+const clipsFor = n => {
+  if (n <= 10) return [n];
+  const t = Math.floor(n / 10), u = n % 10;
+  return [...(t === 1 ? [] : [t]), 10, ...(u ? [u] : [])];
+};
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  ttsVoice = vs.find(v => /^(zh[-_]HK|yue)/i.test(v.lang)) || vs.find(v => /Sinji|Danny|Cantonese|粵/i.test(v.name)) || null;
+}
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+let unlocked = false;
+function unlock(){ /* 必須在按鍵當下呼叫，iPad 才會允許發聲 */
+  Object.values(players).filter(a => !a._ok && !a._busy).forEach(a => {
+    a._busy = true; a.muted = true; let p;
+    try { p = a.play(); } catch(e){ a._busy = false; a.muted = false; return; }
+    const reset = () => { a._busy = false; a._ok = true; if (cur === a){ a.muted = false; return; } a.pause(); a.currentTime = 0; a.muted = false; };
+    p && p.then ? p.then(reset).catch(() => { a._busy = false; a.muted = false; }) : reset();
+  });
+  if (!unlocked && 'speechSynthesis' in window){
+    unlocked = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch(e){}
+  }
+}
+function playClip(n){ return new Promise(resolve => {
+  const a = players[n]; if (!a) return resolve();
+  let done = false;
+  const fin = () => { if (done) return; done = true; clearTimeout(g); a.removeEventListener('ended', fin); a.removeEventListener('error', fin); if (cur === a) cur = null; resolve(); };
+  a.addEventListener('ended', fin); a.addEventListener('error', fin);
+  const g = setTimeout(fin, ((isFinite(a.duration) && a.duration > 0 ? a.duration : 2) + 1.5) * 1000);
+  cur = a;
+  try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(fin); } catch(e){ fin(); }
+}); }
+function sayText(t){ return new Promise(resolve => {
+  if (!ttsVoice) return resolve();
+  const u = new SpeechSynthesisUtterance(t); u.voice = ttsVoice; u.lang = ttsVoice.lang; u.rate = .95;
+  let done = false;
+  const fin = () => { if (done) return; done = true; clearTimeout(g); resolve(); };
+  u.onend = fin; u.onerror = fin;
+  const g = setTimeout(fin, 900 + t.length * 450);
+  speechSynthesis.speak(u);
+}); }
+/* say([ '去', 23, '樓' ])：數字用錄音，文字用裝置語音；讀完才 resolve。被 stop() 中斷時回傳 false */
+async function say(parts, gap = 110){
+  stop(); const run = token;
+  unlock();
+  await within(ready, 5000); if (run !== token) return false;
+  for (const p of [].concat(parts)){
+    if (typeof p === 'number'){
+      if (failed) continue;
+      const cl = clipsFor(p);
+      for (let i = 0; i < cl.length; i++){
+        await playClip(cl[i]); if (run !== token) return false;
+        if (i < cl.length - 1){ await wait(gap); if (run !== token) return false; }
+      }
+    } else {
+      await sayText(p); if (run !== token) return false;
+    }
+    await wait(80); if (run !== token) return false;
+  }
+  return true;
+}
+function stop(){
+  token++;
+  if (cur){ try { cur.pause(); } catch(e){} cur = null; }
+  if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+window.addEventListener('pagehide', stop);
+return { say, stop, unlock, ready };
 })();
 
 /* ---------- 聲效 ----------
-  以程式合成 WAV，再用 <audio> 播放（iPad 靜音模式下仍可發聲）。 */
+ 以程式合成 WAV，再用 <audio> 播放（iPad 靜音模式下仍可發聲）。 */
 const Sfx = (() => {
- const SR = 22050;
- const SOUNDS = {
-   tap:     { len:.12, notes:[[620,0,.07,'sine',.25]] },
-   coin:    { len:.3,  notes:[[1320,0,.08,'sine',.3],[1760,.06,.22,'sine',.3]] },
-   ding:    { len:1.1, notes:[[880,0,.9,'sine',.35],[1108.73,.35,.75,'sine',.3]] },
-   correct: { len:.8,  notes:[[523.25,0,.22,'tri',.4],[659.25,.09,.22,'tri',.4],[783.99,.18,.22,'tri',.4],[1046.5,.27,.45,'tri',.45],[2093,.3,.4,'sine',.12]] },
-   wrong:   { len:.55, notes:[[330,0,.18,'tri',.45,300],[247,.2,.3,'tri',.45,196]] },
-   up:      { len:.7,  notes:[[392,0,.2,'tri',.35],[523.25,.15,.2,'tri',.35],[659.25,.3,.2,'tri',.35],[783.99,.45,.25,'tri',.35]] },
-   down:    { len:.8,  notes:[[700,0,.75,'tri',.35,180]] },
-   finish:  { len:1.4, notes:[[523.25,0,.3,'tri',.38],[659.25,.12,.3,'tri',.38],[783.99,.24,.3,'tri',.38],[1046.5,.36,.5,'tri',.4],[1318.5,.5,.8,'sine',.1],[1567.98,.5,.8,'sine',.1]] }
- };
- function renderWav({ len, notes }){
-   const n = Math.ceil(len * SR), buf = new Float32Array(n);
-   for (const [f, at, dur, type, vol, glide] of notes){
-     const s0 = Math.floor(at * SR), sN = Math.floor(dur * SR), atk = .015; let ph = 0;
-     for (let i = 0; i < sN && s0 + i < n; i++){
-       const t = i / SR, fr = glide ? f * Math.pow(glide / f, t / dur) : f;
-       ph += 2 * Math.PI * fr / SR;
-       const w = type === 'sine' ? Math.sin(ph) : (2 / Math.PI) * Math.asin(Math.sin(ph));
-       buf[s0 + i] += w * (t < atk ? t / atk : Math.pow(1 - (t - atk) / (dur - atk), 2)) * vol;
-     }
-   }
-   const out = new DataView(new ArrayBuffer(44 + n * 2));
-   const str = (o, x) => [...x].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
-   str(0,'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8,'WAVE'); str(12,'fmt ');
-   out.setUint32(16,16,true); out.setUint16(20,1,true); out.setUint16(22,1,true);
-   out.setUint32(24,SR,true); out.setUint32(28,SR*2,true); out.setUint16(32,2,true); out.setUint16(34,16,true);
-   str(36,'data'); out.setUint32(40, n * 2, true);
-   for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i])) * 32767, true);
-   return URL.createObjectURL(new Blob([out], { type:'audio/wav' }));
- }
- const players = {};
- for (const k in SOUNDS){ const a = new Audio(renderWav(SOUNDS[k])); a.preload = 'auto'; players[k] = a; }
- let unlocked = false, enabled = () => true;
- function unlock(){
-   Voice.unlock();
-   if (unlocked) return; unlocked = true;
-   Object.values(players).forEach(a => {
-     a.muted = true; const p = a.play();
-     const reset = () => { a.pause(); a.currentTime = 0; a.muted = false; };
-     p && p.then ? p.then(reset).catch(() => { a.muted = false; unlocked = false; }) : reset();
-   });
- }
- function play(k){
-   if (!enabled()) return; const a = players[k]; if (!a) return;
-   try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}); } catch(e){}
- }
- return { play, unlock, setEnabled: fn => { enabled = fn; } };
+const SR = 22050;
+const SOUNDS = {
+  tap:     { len:.12, notes:[[620,0,.07,'sine',.25]] },
+  coin:    { len:.3,  notes:[[1320,0,.08,'sine',.3],[1760,.06,.22,'sine',.3]] },
+  ding:    { len:1.1, notes:[[880,0,.9,'sine',.35],[1108.73,.35,.75,'sine',.3]] },
+  correct: { len:.8,  notes:[[523.25,0,.22,'tri',.4],[659.25,.09,.22,'tri',.4],[783.99,.18,.22,'tri',.4],[1046.5,.27,.45,'tri',.45],[2093,.3,.4,'sine',.12]] },
+  wrong:   { len:.55, notes:[[330,0,.18,'tri',.45,300],[247,.2,.3,'tri',.45,196]] },
+  up:      { len:.7,  notes:[[392,0,.2,'tri',.35],[523.25,.15,.2,'tri',.35],[659.25,.3,.2,'tri',.35],[783.99,.45,.25,'tri',.35]] },
+  down:    { len:.8,  notes:[[700,0,.75,'tri',.35,180]] },
+  finish:  { len:1.4, notes:[[523.25,0,.3,'tri',.38],[659.25,.12,.3,'tri',.38],[783.99,.24,.3,'tri',.38],[1046.5,.36,.5,'tri',.4],[1318.5,.5,.8,'sine',.1],[1567.98,.5,.8,'sine',.1]] }
+};
+function renderWav({ len, notes }){
+  const n = Math.ceil(len * SR), buf = new Float32Array(n);
+  for (const [f, at, dur, type, vol, glide] of notes){
+    const s0 = Math.floor(at * SR), sN = Math.floor(dur * SR), atk = .015; let ph = 0;
+    for (let i = 0; i < sN && s0 + i < n; i++){
+      const t = i / SR, fr = glide ? f * Math.pow(glide / f, t / dur) : f;
+      ph += 2 * Math.PI * fr / SR;
+      const w = type === 'sine' ? Math.sin(ph) : (2 / Math.PI) * Math.asin(Math.sin(ph));
+      buf[s0 + i] += w * (t < atk ? t / atk : Math.pow(1 - (t - atk) / (dur - atk), 2)) * vol;
+    }
+  }
+  const out = new DataView(new ArrayBuffer(44 + n * 2));
+  const str = (o, x) => [...x].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  str(0,'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8,'WAVE'); str(12,'fmt ');
+  out.setUint32(16,16,true); out.setUint16(20,1,true); out.setUint16(22,1,true);
+  out.setUint32(24,SR,true); out.setUint32(28,SR*2,true); out.setUint16(32,2,true); out.setUint16(34,16,true);
+  str(36,'data'); out.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, buf[i])) * 32767, true);
+  return URL.createObjectURL(new Blob([out], { type:'audio/wav' }));
+}
+const players = {};
+for (const k in SOUNDS){ const a = new Audio(renderWav(SOUNDS[k])); a.preload = 'auto'; players[k] = a; }
+let unlocked = false, enabled = () => true;
+function unlock(){
+  Voice.unlock();
+  if (unlocked) return; unlocked = true;
+  Object.values(players).forEach(a => {
+    a.muted = true; const p = a.play();
+    const reset = () => { a.pause(); a.currentTime = 0; a.muted = false; };
+    p && p.then ? p.then(reset).catch(() => { a.muted = false; unlocked = false; }) : reset();
+  });
+}
+function play(k){
+  if (!enabled()) return; const a = players[k]; if (!a) return;
+  try { a.muted = false; a.currentTime = 0; const p = a.play(); p && p.catch && p.catch(() => {}); } catch(e){}
+}
+return { play, unlock, setEnabled: fn => { enabled = fn; } };
 })();
 
 /* ---------- 進度點 ---------- */
 function Track(el, rounds){
- const res = [];
- el.innerHTML = '';
- for (let k = 0; k < rounds; k++){ const s = document.createElement('span'); s.className = 'dot'; el.appendChild(s); }
- return {
-   results: res,
-   update(i){ [...el.children].forEach((s, k) => { s.className = 'dot' + (res[k] === true ? ' star' : res[k] === false ? ' done' : k === i ? ' now' : ''); }); },
-   stars(){ return res.filter(Boolean).length; }
- };
+const res = [];
+el.innerHTML = '';
+for (let k = 0; k < rounds; k++){ const s = document.createElement('span'); s.className = 'dot'; el.appendChild(s); }
+return {
+  results: res,
+  update(i){ [...el.children].forEach((s, k) => { s.className = 'dot' + (res[k] === true ? ' star' : res[k] === false ? ' done' : k === i ? ' now' : ''); }); },
+  stars(){ return res.filter(Boolean).length; }
+};
 }
 
 /* PWA：離線快取 */
 if ('serviceWorker' in navigator && location.protocol !== 'file:')
- window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-
-/* ---------- 加法遊戲共用 ---------- */
-const ITEMS = [
- { a:'🍎', b:'🍏', an:'紅蘋果', bn:'青蘋果', all:'蘋果', u:'個' },
- { a:'🚗', b:'🚙', an:'紅色的車', bn:'藍色的車', all:'車', u:'架' },
- { a:'🌷', b:'🌼', an:'紅花', bn:'黃花', all:'花', u:'朵' },
- { a:'⚽', b:'🏀', an:'足球', bn:'籃球', all:'球', u:'個' },
- { a:'🐶', b:'🐱', an:'小狗', bn:'小貓', all:'動物', u:'隻' },
- { a:'🐟', b:'🐠', an:'藍色的魚', bn:'黃色的魚', all:'魚', u:'條' }
-];
-/* 數字鍵：min 至 max；按下時先讀數字 */
-function makePad(el, min, max, onPick){
- el.innerHTML = '';
- for (let n = min; n <= max; n++){
-   const b = document.createElement('button'); b.textContent = n; b.dataset.n = n;
-   b.onclick = () => { Sfx.unlock(); onPick(n, b); };
-   el.appendChild(b);
- }
-}
-function padReset(el){ el.querySelectorAll('button').forEach(b => { b.classList.remove('good', 'bad'); b.disabled = false; }); }
-const dots = (n, c) => Array.from({ length:n }, () => `<span class="cnt ${c}"></span>`).join('');
+window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 
 
 /* ---------- 共用流程：每局若干回合，第一次便答對可得一粒星 ---------- */
 const SPEAKER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
 document.querySelectorAll('.say').forEach(b => { if (!b.innerHTML.trim()) b.innerHTML = SPEAKER; });
 const Game = {
- rounds:10, i:0, retried:false, token:0, track:null,
- onRound(){}, endText(stars){ return ''; },
- start(){ Voice.stop(); this.i = 0; this.track = Track($('track'), this.rounds); this.onNew && this.onNew(); this.next(); },
- next(){
-   this.token++; this.retried = false;
-   if (this.i >= this.rounds) return this.end();
-   this.track.update(this.i); this.onRound(this.token);
- },
- miss(){ this.retried = true; Sfx.play('wrong'); },
- async win(spoken, pause = 700){
-   const tok = this.token;
-   this.track.results[this.i] = !this.retried; this.track.update(this.i);
-   Sfx.play('correct');
-   if (spoken) await Voice.say(spoken);
-   if (tok !== this.token) return;
-   await wait(pause); if (tok !== this.token) return;
-   this.i++; this.next();
- },
- end(){
-   Voice.stop();
-   const stars = this.track.stars();
-   $('score').textContent = `★ ${stars} / ${this.rounds}`;
-   $('endMsg').textContent = this.endText(stars);
-   $('endScreen').hidden = false; Sfx.play('finish');
- }
+rounds:10, i:0, retried:false, token:0, track:null,
+onRound(){}, endText(stars){ return ''; },
+start(){ Voice.stop(); this.i = 0; this.track = Track($('track'), this.rounds); this.onNew && this.onNew(); this.next(); },
+next(){
+  this.token++; this.retried = false;
+  if (this.i >= this.rounds) return this.end();
+  this.track.update(this.i); this.onRound(this.token);
+},
+miss(){ this.retried = true; Sfx.play('wrong'); },
+async win(spoken, pause = 700){
+  const tok = this.token;
+  this.track.results[this.i] = !this.retried; this.track.update(this.i);
+  Sfx.play('correct');
+  if (spoken) await Voice.say(spoken);
+  if (tok !== this.token) return;
+  await wait(pause); if (tok !== this.token) return;
+  this.i++; this.next();
+},
+end(){
+  Voice.stop();
+  const stars = this.track.stars();
+  $('score').textContent = `★ ${stars} / ${this.rounds}`;
+  $('endMsg').textContent = this.endText(stars);
+  $('endScreen').hidden = false; Sfx.play('finish');
+}
 };
 function shakeEl(el){ el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); }
 
+/* ---------- 加法遊戲共用 ---------- */
+function makePad(el, min, max, onPick){
+el.innerHTML = '';
+for (let n = min; n <= max; n++){
+  const b = document.createElement('button'); b.textContent = n; b.dataset.n = n;
+  b.onclick = () => { Sfx.unlock(); onPick(n, b); };
+  el.appendChild(b);
+}
+}
 const N = 3;
 const settings = useSettings('rcgs-add-make3', { cover:'peek', explore:'on', sfx:'on' });
 Sfx.setEnabled(() => settings.sfx === 'on');
 Game.rounds = 8;
-const S = { r:1, found:new Set(), busy:true, line:[], asked:[], q:null };
+const S = { r:1, found:new Set(), busy:true, line:[], asked:[], q:null, mode:'' };
 function say(parts){ S.line = parts; return Voice.say(parts); }
-const COLS = N === 10 ? 5 : N;
+const balls = (n, c) => Array.from({ length:n }, () => `<span class="cnt ${c}"></span>`).join('');
+/* ---------- 大小與連線 ---------- */
 function sizeUp(){
- const cell = Math.max(38, Math.min((innerWidth - 80) / (COLS * 1.15), innerHeight / (N === 10 ? 7.5 : 5.5), 96));
- document.documentElement.style.setProperty('--cell', cell + 'px');
- document.documentElement.style.setProperty('--fc', COLS);
+const b = Math.max(22, Math.min(innerHeight / (N === 10 ? 20 : 15), innerWidth / (N === 10 ? 26 : 18), N === 3 ? 50 : N === 5 ? 42 : 32));
+const R = document.documentElement.style;
+R.setProperty('--b', b + 'px');
+R.setProperty('--bc', N === 3 ? 3 : 5);
+R.setProperty('--nf', Math.max(40, Math.min(innerHeight / 11, 72)) + 'px');
+requestAnimationFrame(drawLines);
 }
 window.addEventListener('resize', sizeUp);
-/* 格框：前 r 格紅色，其餘黃色；cover = 'left' / 'right' 代表蓋著哪一份 */
-function frameHTML(r, cover){
- let h = '<div class="frame" id="frame">';
- for (let k = 0; k < N; k++){
-   const red = k < r, hid = (cover === 'left' && red) || (cover === 'right' && !red);
-   h += hid ? '<button class="fcell cov">?</button>' : `<button class="fcell" data-k="${k}"><span class="cnt ${red ? 'r' : 'y'}"></span></button>`;
- }
- return h + '</div>';
+function drawLines(){
+const bd = $('bond').getBoundingClientRect(), B = $('bigBox').getBoundingClientRect();
+const pt = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - bd.left, r.top - bd.top]; };
+const x0 = B.left + B.width / 2 - bd.left, y0 = B.bottom - bd.top;
+$('lines').innerHTML = [$('lBox'), $('rBox')].map(el => { const [x, y] = pt(el); return `<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#74a7e0" stroke-width="3" stroke-linecap="round"/>`; }).join('');
 }
-/* ---------- 第一回合：找出所有組合 ---------- */
+function clearFly(){ document.querySelectorAll('.flyer').forEach(f => f.remove()); }
+/* 大格：N 個空位，波波流上來後填滿 */
+function bigEmpty(showNum){ $('bigBalls').innerHTML = balls(N, 'e'); $('bigNum').textContent = showNum ? N : ''; $('bigBox').classList.remove('ok'); }
+/* 兩邊的波波逐粒流上大格 */
+async function flyUp(){
+const tok = Game.token;
+const slots = [...$('bigBalls').children];
+const src = [...$('lBalls').querySelectorAll('.cnt.r'), ...$('rBalls').querySelectorAll('.cnt.y')];
+await Promise.all(src.map((b, i) => new Promise(done => {
+  const a = b.getBoundingClientRect(), t = slots[i].getBoundingClientRect();
+  const f = b.cloneNode(); f.classList.add('flyer');
+  Object.assign(f.style, { left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:a.height + 'px' });
+  document.body.appendChild(f);
+  setTimeout(() => b.classList.add('ghost'), i * 110);
+  const mid = `translate(${(t.left - a.left) / 2}px,${(t.top - a.top) / 2 - 40}px) scale(1.15)`;
+  const an = f.animate([{ transform:'translate(0,0)' }, { transform:mid, offset:.55 }, { transform:`translate(${t.left - a.left}px,${t.top - a.top}px)` }],
+    { duration:700, delay:i * 110, easing:'ease-in-out', fill:'forwards' });
+  an.onfinish = () => {
+    f.remove();
+    if (tok === Game.token){ slots[i].className = 'cnt ' + (b.classList.contains('r') ? 'r' : 'y') + ' pop'; Sfx.play('tap'); }
+    done();
+  };
+})));
+}
+function eqHTML(a, b, c, boxAt){
+const v = (val, cls, k) => boxAt === k ? `<span class="box ${val !== '' ? 'filled' : ''} ${cls}">${val}</span>` : `<span class="${cls}">${val}</span>`;
+return `${v(a, 'r', 0)}<span class="op">+</span>${v(b, 'y', 1)}<span class="op">=</span>${v(c, '', 2)}`;
+}
+/* ---------- 第一回合：找出所有組合 ----------
+  1. 改變紅、黃的分法；2. 逐粒把波波拉（或按）上大格，或按「合起來」；
+  3. 學生自己揀總數；4. 最後才出現並讀出算式 */
 function exploreRound(){
- S.found = new Set(); S.r = rand(1, N - 1); S.busy = false;
- $('pad').hidden = true;
- $('stage').innerHTML = `<div id="fwrap"></div>
-  <div class="live" id="live"></div>
-  <div class="ctrl"><button id="moreR"><span class="cnt r"></span>紅色多一粒</button><button id="moreY"><span class="cnt y"></span>黃色多一粒</button><button class="rec" id="recBtn">記下 ✓</button></div>
-  <div class="list" id="list"></div>`;
- $('list').style.setProperty('--lc', N === 10 ? 3 : N === 5 ? 2 : 2);
- drawExplore(); drawList();
- $('moreR').onclick = () => { Sfx.unlock(); if (S.r < N - 1){ S.r++; Sfx.play('tap'); drawExplore(true); } };
- $('moreY').onclick = () => { Sfx.unlock(); if (S.r > 1){ S.r--; Sfx.play('tap'); drawExplore(true); } };
- $('recBtn').onclick = () => { Sfx.unlock(); record(); };
- $('task').innerHTML = `把 <b>${N}</b> 粒分成紅色和黃色兩份。改變紅色的數量，再按「記下」。找出全部組合！`;
- say(['將', N, '粒分成紅色同黃色兩份，搵晒所有組合']);
+S.mode = 'explore'; S.found = new Set(); S.r = rand(1, N - 1); S.busy = false;
+$('pad').hidden = true; $('ctrl').hidden = false; $('list').hidden = false;
+drawExplore(); drawList();
+$('task').innerHTML = `把 <b>${N}</b> 粒分成紅色和黃色兩份，再把波波逐粒拉上大格，或按「合起來」。`;
+say(['將', N, '粒分成紅色同黃色兩份，再將波波逐粒拉上大格，或者㩒合起來']);
 }
-function drawExplore(speak){
- $('fwrap').innerHTML = frameHTML(S.r, null);
- $('frame').querySelectorAll('.fcell').forEach(c => c.onclick = () => {
-   Sfx.unlock(); const k = Number(c.dataset.k); S.r = Math.min(N - 1, Math.max(1, k + 1)); Sfx.play('tap'); drawExplore(true);
- });
- $('live').innerHTML = `<b class="r">${S.r}</b> 和 <b class="y">${N - S.r}</b> 合成 <b>${N}</b>`;
- $('moreR').disabled = S.r >= N - 1; $('moreY').disabled = S.r <= 1;
- if (speak) Voice.say([S.r, '和', N - S.r]);
+function drawExplore(){
+clearFly();
+const y = N - S.r;
+S.arrived = 0; S.sent = 0; S.asking = false; S.done = false;
+$('lBalls').innerHTML = balls(S.r, 'r'); $('rBalls').innerHTML = balls(y, 'y');
+$('lNum').textContent = S.r; $('rNum').textContent = y;
+bigEmpty(false);
+$('eq').innerHTML = ''; $('pad').hidden = true;
+[...$('lBalls').children, ...$('rBalls').children].forEach(bl => { bl.classList.add('drag'); bl.onpointerdown = e => startDrag(e, bl); });
+lockCtrl();
+requestAnimationFrame(drawLines);
+}
+function lockCtrl(){
+const started = S.sent > 0 || S.busy;
+$('moreR').disabled = started || S.r >= N - 1;
+$('moreY').disabled = started || S.r <= 1;
+$('goBtn').disabled = S.busy || S.done || S.sent >= N;
+}
+function splitMsg(){
+$('task').innerHTML = `紅色 <b style="color:#e03131">${S.r}</b> 粒，黃色 <b style="color:#f08c00">${N - S.r}</b> 粒。把波波拉上大格，或按「合起來」。`;
+Voice.say([S.r, '和', N - S.r]);
+}
+/* 把一粒波波（flyer 已在畫面上）送到大格下一個空位 */
+function sendUp(f, src){
+const slot = $('bigBalls').querySelector('.cnt.e:not(.res)');
+if (!slot){ f.remove(); return Promise.resolve(); }
+slot.classList.add('res'); S.sent++; lockCtrl();
+const tok = Game.token;
+const a = f.getBoundingClientRect(), t = slot.getBoundingClientRect();
+return new Promise(done => {
+  const an = f.animate([{ transform:'translate(0,0)' }, { transform:`translate(${t.left - a.left}px,${t.top - a.top}px)` }], { duration:380, easing:'ease-out', fill:'forwards' });
+  an.onfinish = () => {
+    f.remove(); if (tok !== Game.token) return done();
+    slot.className = 'cnt ' + (src.classList.contains('r') ? 'r' : 'y') + ' pop'; Sfx.play('tap');
+    S.arrived++; if (S.arrived === N) askTotal();
+    done();
+  };
+});
+}
+function makeFlyer(bl){
+const a = bl.getBoundingClientRect(), f = bl.cloneNode();
+f.classList.remove('drag'); f.classList.add('flyer');
+Object.assign(f.style, { left:a.left + 'px', top:a.top + 'px', width:a.width + 'px', height:a.height + 'px' });
+document.body.appendChild(f); bl.classList.add('ghost'); bl.onpointerdown = null;
+return f;
+}
+function startDrag(e, bl){
+if (S.mode !== 'explore' || S.busy || bl.classList.contains('ghost')) return;
+e.preventDefault(); Sfx.unlock();
+const a = bl.getBoundingClientRect(), ox = e.clientX - a.left, oy = e.clientY - a.top;
+const f = makeFlyer(bl); f.style.transform = 'scale(1.15)';
+let moved = false;
+const mv = ev => {
+  if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > 8) moved = true;
+  f.style.left = ev.clientX - ox + 'px'; f.style.top = ev.clientY - oy + 'px';
+};
+const up = ev => {
+  document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+  f.style.transform = '';
+  const B = $('bigBox').getBoundingClientRect();
+  const inBig = ev.clientX > B.left - 30 && ev.clientX < B.right + 30 && ev.clientY > B.top - 30 && ev.clientY < B.bottom + 30;
+  if (!moved || inBig){ sendUp(f, bl); return; }
+  /* 放錯位置：彈回原位 */
+  const c = f.getBoundingClientRect();
+  const an = f.animate([{ transform:'translate(0,0)' }, { transform:`translate(${a.left - c.left}px,${a.top - c.top}px)` }], { duration:250, fill:'forwards' });
+  an.onfinish = () => { f.remove(); bl.classList.remove('ghost'); bl.onpointerdown = ev2 => startDrag(ev2, bl); };
+};
+document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
 }
 function drawList(dup){
- const all = Array.from({ length:N - 1 }, (_, k) => k + 1);
- $('list').innerHTML = all.map(r => S.found.has(r)
-   ? `<div data-r="${r}"><b class="r">${r}</b> 和 <b class="y">${N - r}</b> 合成 <b>${N}</b></div>`
-   : '<div class="empty">□ 和 □ 合成 ' + N + '</div>').join('');
- if (dup){ const d = $('list').querySelector(`[data-r="${dup}"]`); d && d.classList.add('dup'); }
+const all = Array.from({ length:N - 1 }, (_, k) => k + 1);
+$('list').innerHTML = `<div class="lt">找到 ${S.found.size} / ${N - 1}</div>` + all.map(r => S.found.has(r)
+  ? `<div class="it" data-r="${r}"><span class="r">${r}</span>+<span class="y">${N - r}</span>=<span>${N}</span></div>`
+  : `<div class="it empty">□ + □ = ${N}</div>`).join('');
+if (dup){ const d = $('list').querySelector(`[data-r="${dup}"]`); d && d.classList.add('dup'); }
 }
-async function record(){
- if (S.busy) return;
- if (S.found.has(S.r)){
-   drawList(S.r); Sfx.play('wrong');
-   $('task').innerHTML = '這個組合已經記下了，試試另一個分法。';
-   say(['記低咗喇，試吓第二個分法']); return;
- }
- S.found.add(S.r); drawList(); Sfx.play('coin');
- Voice.say([S.r, '和', N - S.r, '合成', N]);
- if (S.found.size < N - 1){
-   $('task').innerHTML = `找到 <b>${S.found.size}</b> 個組合，還有 <b>${N - 1 - S.found.size}</b> 個。`;
-   return;
- }
- S.busy = true; const tok = Game.token;
- await wait(1600); if (tok !== Game.token) return;
- $('task').innerHTML = `${N} 的組合全部找到了！看看：紅色一個一個多起來，黃色一個一個少下去。`;
- Game.retried = false;
- await Game.win(['全部搵到喇'], 2200);
+$('moreR').onclick = () => { Sfx.unlock(); if (S.busy || S.sent || S.r >= N - 1) return; S.r++; Sfx.play('tap'); drawExplore(); splitMsg(); };
+$('moreY').onclick = () => { Sfx.unlock(); if (S.busy || S.sent || S.r <= 1) return; S.r--; Sfx.play('tap'); drawExplore(); splitMsg(); };
+$('goBtn').onclick = async () => {
+Sfx.unlock(); if (S.busy || S.mode !== 'explore') return;
+const rest = [...$('lBalls').children, ...$('rBalls').children].filter(bl => !bl.classList.contains('ghost'));
+rest.forEach((bl, i) => setTimeout(() => { if (!bl.classList.contains('ghost')) sendUp(makeFlyer(bl), bl); }, i * 130));
+};
+/* 全部波波上了大格：直接顯示總數，並出現、讀出算式 */
+async function askTotal(){
+S.asking = true;
+S.busy = true; lockCtrl(); const tok = Game.token;
+await wait(300); if (tok !== Game.token) return;
+const r = S.r, y = N - r;
+$('bigNum').textContent = N; $('bigBox').classList.add('ok');
+await wait(500); if (tok !== Game.token) return;
+$('eq').innerHTML = eqHTML(r, y, N, -1);
+const dup = S.found.has(r);
+if (!dup){ S.found.add(r); drawList(); Sfx.play('coin'); } else drawList(r);
+$('task').innerHTML = `<b style="color:#e03131">${r}</b> 和 <b style="color:#f08c00">${y}</b> 合成 <b>${N}</b>${dup ? '。這個組合已經找到了，試試另一個分法。' : '。'}`;
+await Voice.say([r, '加', y, '等於', N]); if (tok !== Game.token) return;
+if (dup) await Voice.say(['呢個組合搵咗喇，試吓第二個分法']);
+if (tok !== Game.token) return;
+if (S.found.size === N - 1){
+  $('task').innerHTML = `${N} 的組合全部找到了！看看右邊：紅色一個一個多起來，黃色一個一個少下去。`;
+  Game.retried = false;
+  await Game.win(['全部搵到喇'], 2200); return;
 }
-/* ---------- 其他回合：猜一猜蓋著多少 ---------- */
+/* 準備下一個分法：可以改變紅、黃的數量 */
+S.busy = false; S.sent = 0; S.done = true; lockCtrl();
+$('task').innerHTML += '<br><small style="font-size:.75em;color:var(--muted)">改變紅色或黃色的數量，再試另一個分法。</small>';
+}
+/* ---------- 其他回合：猜一猜另一部分 ---------- */
 function guessRound(){
- let r; do { r = rand(1, N - 1); } while (S.asked.includes(r) && S.asked.length < N - 1);
- S.asked.push(r); if (S.asked.length >= N - 1) S.asked = [];
- const hideRight = Game.i % 2 === 1;
- S.q = { r, hideRight, ans: hideRight ? N - r : r };
- S.busy = false;
- drawGuess(false);
- makePad($('pad'), 1, N - 1, answer); $('pad').hidden = false;
- if (hideRight){
-   $('task').innerHTML = `一共 <b>${N}</b> 粒，紅色有 <b class="ra">${r}</b> 粒。蓋著的黃色有多少粒？`;
-   say(['一共', N, '粒，紅色有', r, '粒，冚住嘅黃色有幾多粒？']);
- } else {
-   $('task').innerHTML = `一共 <b>${N}</b> 粒，黃色有 <b class="yb">${N - r}</b> 粒。蓋著的紅色有多少粒？`;
-   say(['一共', N, '粒，黃色有', N - r, '粒，冚住嘅紅色有幾多粒？']);
- }
+S.mode = 'guess'; clearFly();
+let r; do { r = rand(1, N - 1); } while (S.asked.includes(r) && S.asked.length < N - 1);
+S.asked.push(r); if (S.asked.length >= N - 1) S.asked = [];
+const hideRight = Game.i % 2 === 1;
+S.q = { r, hideRight, ans: hideRight ? N - r : r };
+S.busy = false;
+$('ctrl').hidden = true; $('list').hidden = true;
+drawGuess(false);
+makePad($('pad'), 1, N - 1, answer); $('pad').hidden = false;
+if (hideRight){
+  $('task').innerHTML = `<b>${N}</b> 可以分成 <b style="color:#e03131">${r}</b> 和多少？`;
+  say([N, '可以分成', r, '同幾多？']);
+} else {
+  $('task').innerHTML = `多少和 <b style="color:#f08c00">${N - r}</b> 合成 <b>${N}</b>？`;
+  say(['幾多同', N - r, '合成', N, '？']);
 }
-function drawGuess(reveal, shown){
- const { r, hideRight } = S.q;
- const val = reveal ? S.q.ans : '';
- const qline = hideRight
-   ? `<b>${N}</b> 可以分成 <b class="ra" style="color:#e03131">${r}</b> 和 <span class="box ${reveal ? 'filled' : ''}" style="color:#e67700">${val}</span>`
-   : `<span class="box ${reveal ? 'filled' : ''}" style="color:#e03131">${val}</span> 和 <b style="color:#e67700">${N - r}</b> 合成 <b>${N}</b>`;
- let pic;
- if (reveal || settings.cover === 'peek') pic = frameHTML(r, reveal ? null : (hideRight ? 'right' : 'left'));
- else pic = `<div class="tray">${hideRight ? `<div class="vis">${dots(r, 'r')}</div><div class="cloth">?</div>` : `<div class="cloth">?</div><div class="vis">${dots(N - r, 'y')}</div>`}</div>`;
- $('stage').innerHTML = `<div class="qline">${qline}</div>${pic}`;
+}
+function unknownHTML(n){ return settings.cover === 'peek' ? balls(n, 'e') : ''; }
+function drawGuess(reveal){
+const { r, hideRight } = S.q, y = N - r;
+bigEmpty(true);
+const L = !hideRight && !reveal, Rh = hideRight && !reveal;
+$('lBalls').innerHTML = L ? unknownHTML(r) : balls(r, 'r');
+$('rBalls').innerHTML = Rh ? unknownHTML(y) : balls(y, 'y');
+$('lNum').innerHTML = L ? '<span class="q">?</span>' : r;
+$('rNum').innerHTML = Rh ? '<span class="q">?</span>' : y;
+$('eq').innerHTML = hideRight ? eqHTML(r, reveal ? y : '', N, 1) : eqHTML(reveal ? r : '', y, N, 0);
+requestAnimationFrame(drawLines);
 }
 async function answer(n, btn){
- if (S.busy) return;
- const { r, hideRight, ans } = S.q;
- if (n !== ans){
-   shakeEl(btn); Game.miss(); btn.disabled = true;
-   const a = hideRight ? r : n, b = hideRight ? n : N - r;
-   $('task').innerHTML = `<b class="ra">${a}</b> 和 <b class="yb">${b}</b> 合成 <b>${a + b}</b>，不是 ${N}。再試一次。`;
-   say([a, '和', b, '合成', a + b, '，唔係', N]);
-   return;
- }
- S.busy = true; btn.classList.add('good');
- drawGuess(true); Sfx.play('coin');
- $('task').innerHTML = `對！<b class="ra">${r}</b> 和 <b class="yb">${N - r}</b> 合成 <b>${N}</b>。`;
- await Game.win([r, '和', N - r, '合成', N], 900);
+if (S.busy) return;
+const { r, hideRight, ans } = S.q;
+if (n !== ans){
+  shakeEl(btn); Game.miss(); btn.disabled = true;
+  const a = hideRight ? r : n, b = hideRight ? n : N - r;
+  $('task').innerHTML = `<b style="color:#e03131">${a}</b> 和 <b style="color:#f08c00">${b}</b> 合成 <b>${a + b}</b>，不是 ${N}。再試一次。`;
+  say([a, '和', b, '合成', a + b, '，唔係', N]);
+  return;
+}
+S.busy = true; btn.classList.add('good'); const tok = Game.token;
+drawGuess(true); Sfx.play('coin');
+await wait(350); if (tok !== Game.token) return;
+$('bigBalls').innerHTML = balls(N, 'e');
+await flyUp(); if (tok !== Game.token) return;
+$('bigBox').classList.add('ok');
+$('task').innerHTML = `對！<b style="color:#e03131">${r}</b> 和 <b style="color:#f08c00">${N - r}</b> 合成 <b>${N}</b>。`;
+await Game.win([r, '加', N - r, '等於', N], 900);
 }
 Game.onRound = () => {
- sizeUp();
- if (Game.i === 0 && settings.explore === 'on') exploreRound(); else guessRound();
+sizeUp();
+if (Game.i === 0 && settings.explore === 'on') exploreRound(); else guessRound();
 };
 Game.onNew = () => { S.asked = []; };
 $('listen').onclick = () => { Sfx.unlock(); if (S.line.length) Voice.say(S.line); };
-Game.endText = () => `${N} 可以分成 ${Array.from({ length:N - 1 }, (_, k) => `${k + 1} 和 ${N - k - 1}`).join('、')}。`;
+Game.endText = () => `${N} 的組合：${Array.from({ length:N - 1 }, (_, k) => `${k + 1} + ${N - k - 1}`).join('、')}。`;
 
 $('startBtn').onclick = () => { Sfx.unlock(); $('startScreen').hidden = true; Game.start(); };
 $('againBtn').onclick = () => { Sfx.unlock(); $('endScreen').hidden = true; Game.start(); };
 $('gearBtn').onclick = () => { settings.sync(); $('sheet').classList.toggle('open'); };
 $('applyBtn').onclick = () => {
- Sfx.unlock(); settings.save(); $('sheet').classList.remove('open');
- $('endScreen').hidden = true;
- if ($('startScreen').hidden) Game.start(); else Game.onSettings && Game.onSettings();
+Sfx.unlock(); settings.save(); $('sheet').classList.remove('open');
+$('endScreen').hidden = true;
+if ($('startScreen').hidden) Game.start(); else Game.onSettings && Game.onSettings();
 };
 Game.onLoad && Game.onLoad();
 </script>
